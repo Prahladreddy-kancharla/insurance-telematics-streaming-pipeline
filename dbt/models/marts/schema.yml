@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fct_driver_daily
+    description: One row per driver per day they drove.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [driver_id, trip_date]
+    columns:
+      - name: driver_id
+        data_tests: [not_null]
+      - name: trip_date
+        data_tests: [not_null]
+      - name: miles
+        data_tests: [non_negative]
+
+  - name: mart_risk_tier_summary
+    description: Drivers, miles and average behaviour per risk tier.
+    columns:
+      - name: risk_tier
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [low, medium, high]

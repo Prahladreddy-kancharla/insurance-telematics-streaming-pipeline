@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: gold
+    description: Gold tables produced by the Spark pipeline.
+    schema: gold
+    # dbt-duckdb reads the Parquet exports directly; Snowflake ignores this and
+    # uses the GOLD schema loaded by snowflake/load_gold.sql.
+    meta:
+      external_location: "{{ env_var('GOLD_EXPORT_DIR', '../data/lake/exports') }}/{name}.parquet"
+    tables:
+      - name: trip_summary
+        description: One row per trip.
+        columns:
+          - name: trip_id
+            data_tests: [unique, not_null]
+      - name: driver_scores
+        description: One row per driver with behaviour metrics and risk score.
+        columns:
+          - name: driver_id
+            data_tests: [unique, not_null]
+      - name: daily_metrics

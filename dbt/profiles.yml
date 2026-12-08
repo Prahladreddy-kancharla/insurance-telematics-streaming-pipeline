@@ -1,0 +1,20 @@
+# `local` runs against the gold Parquet exports with DuckDB (no account needed).
+# `snowflake` runs the same models in Snowflake after the exports are loaded
+# with snowflake/load_gold.sql. Credentials come from environment variables.
+telematics:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORM_WH') }}"
+      database: TELEMATICS
+      schema: ANALYTICS
+      threads: 4

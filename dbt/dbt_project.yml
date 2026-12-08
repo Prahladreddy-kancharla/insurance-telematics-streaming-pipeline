@@ -1,0 +1,16 @@
+name: telematics
+version: "1.0.0"
+config-version: 2
+profile: telematics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  telematics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
